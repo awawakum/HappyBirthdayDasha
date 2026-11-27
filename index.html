@@ -60,6 +60,13 @@ body{background:radial-gradient(ellipse at 50% 40%,#fff9f5 15%,#fae4ed 100%)}
   .cabinet { width:min(100%,calc((100svh - 65px)*2.25)); margin:auto }
   .pad { bottom:max(8px,env(safe-area-inset-bottom)) }
 }
+/* Keep long presses inside the game from selecting text or opening an image callout. */
+html, body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#photo { -webkit-user-drag: none; }
 </style>
-<main><header><div class="brand"><span class="seal">✦</span> Birthday Arcade</div><button id="pause" hidden>Пауза</button><span class="arcade" id="edition">BIRTHDAY EDITION</span></header><section class="cabinet"><div class="hud"><strong>Pink Parade</strong><div class="stats"><span>Сумки <b id="bags">0/8</b></span><span>Записки <b id="notes">0/3</b></span></div></div><div class="screen"><canvas width="720" height="320" aria-label="Игровое поле"></canvas><div class="cover" id="cover"><section class="card" role="dialog" aria-labelledby="heading"><h1 id="heading">Pink Parade</h1><img id="photo" hidden alt=""><p id="message">Собери 8 сумочек и 3 записки по дороге на праздник. Перепрыгивай сообщения Георгия!</p><button id="action">Начать игру</button></section></div></div></section><footer><span id="hint" aria-live="polite">← → движение · Пробел — прыжок</span><div class="pad"><button data-key="left" aria-label="Налево">◀</button><button data-key="right" aria-label="Направо">▶</button><button data-key="jump">Прыжок</button></div></footer></main>
+<main><header><div class="brand"><span class="seal">✦</span> Birthday Arcade</div><button id="pause" hidden>Пауза</button><span class="arcade" id="edition">BIRTHDAY EDITION</span></header><section class="cabinet"><div class="hud"><strong>Pink Parade</strong><div class="stats"><span>Сумки <b id="bags">0/8</b></span><span>Записки <b id="notes">0/3</b></span></div></div><div class="screen"><canvas width="720" height="320" aria-label="Игровое поле"></canvas><div class="cover" id="cover"><section class="card" role="dialog" aria-labelledby="heading"><h1 id="heading">Pink Parade</h1><img draggable="false" id="photo" hidden alt=""><p id="message">Собери 8 сумочек и 3 записки по дороге на праздник. Перепрыгивай сообщения Георгия!</p><button id="action">Начать игру</button></section></div></div></section><footer><span id="hint" aria-live="polite">← → движение · Пробел — прыжок</span><div class="pad"><button data-key="left" aria-label="Налево">◀</button><button data-key="right" aria-label="Направо">▶</button><button data-key="jump">Прыжок</button></div></footer></main>
 <script src="./content.js"></script><script src="./game.js"></script></html>
